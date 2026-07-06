@@ -1,0 +1,211 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    background:linear-gradient(to bottom,#020111,#071428,#0a1931);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    position:relative;
+    color:white;
+}
+
+/* Stars */
+#stars{
+    position:absolute;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+}
+
+.star{
+    position:absolute;
+    width:2px;
+    height:2px;
+    background:white;
+    border-radius:50%;
+    animation:twinkle 2s infinite ease-in-out;
+}
+
+@keyframes twinkle{
+    0%,100%{
+        opacity:.2;
+        transform:scale(.7);
+    }
+    50%{
+        opacity:1;
+        transform:scale(1.5);
+    }
+}
+
+/* Moon */
+
+.moon{
+    width:130px;
+    height:130px;
+    border-radius:50%;
+    background:#fff9d6;
+    margin:auto;
+    box-shadow:
+    0 0 40px #fff9d6,
+    0 0 90px #ffeaa7,
+    0 0 160px rgba(255,255,255,.5);
+    animation:moonGlow 3s infinite alternate;
+}
+
+@keyframes moonGlow{
+
+    from{
+        box-shadow:
+        0 0 30px #fff9d6,
+        0 0 80px #ffeaa7;
+    }
+
+    to{
+        box-shadow:
+        0 0 60px #fff9d6,
+        0 0 120px #ffeaa7,
+        0 0 180px white;
+    }
+
+}
+
+/* Main Box */
+
+.overlay{
+
+    position:relative;
+    z-index:10;
+
+    text-align:center;
+
+    width:90%;
+    max-width:700px;
+
+    padding:40px;
+
+    border-radius:25px;
+
+    background:rgba(255,255,255,.05);
+
+    backdrop-filter:blur(10px);
+
+    border:1px solid rgba(255,255,255,.12);
+
+    animation:fade 2s;
+
+}
+
+@keyframes fade{
+
+from{
+opacity:0;
+transform:translateY(25px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+#typing{
+
+margin-top:35px;
+
+font-size:38px;
+
+font-weight:700;
+
+color:#FFD166;
+
+min-height:100px;
+
+line-height:1.4;
+
+}
+
+#sub{
+
+margin-top:10px;
+
+font-size:18px;
+
+color:#ddd;
+
+min-height:35px;
+
+}
+
+button{
+
+margin-top:35px;
+
+padding:15px 35px;
+
+font-size:18px;
+
+border:none;
+
+border-radius:50px;
+
+background:#ff7aa2;
+
+color:white;
+
+cursor:pointer;
+
+transition:.35s;
+
+box-shadow:0 0 25px rgba(255,122,162,.5);
+
+display:none;
+
+}
+
+button:hover{
+
+transform:scale(1.08);
+
+box-shadow:0 0 45px rgba(255,122,162,.8);
+
+}
+
+/* Floating Hearts */
+
+.heart{
+
+position:absolute;
+
+font-size:20px;
+
+animation:floatUp linear forwards;
+
+opacity:.7;
+
+}
+
+@keyframes floatUp{
+
+0%{
+transform:translateY(100vh);
+opacity:0;
+}
+
+20%{
+opacity:.7;
+}
+
+100%{
+transform:translateY(-120px);
+opacity:0;
+}
+
+}
